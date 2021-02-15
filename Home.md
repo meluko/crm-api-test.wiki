@@ -1,6 +1,6 @@
 
 # crm-api-test  
-### The Agile Monkeys CRM API Test
+## The Agile Monkeys CRM API Test
 - [Brief description](#brief-description) 
 - [Development bootstrapping](#development-bootstrapping) 
   * [Generate self-signed certificates](#Generate-self-signed-certificates)
@@ -12,13 +12,16 @@
   * [User](#user)
   * [Image/Photo upload](#imagephoto-upload)
   
-### Brief description
+## Brief description
 
 Implementation of a customer management API. 
+
 (This document will be incrementally grow along with the project itself.)
 
-  
-### Development bootstrapping
+## Development bootstrapping
+This project contains some files to help you start developing. Feel
+free to contribute!
+
 You can launch the whole solution (api + db) using docker-compose. 
 Internally, nodemon module will look for changes in your code and 
 reload the server as needed. However, you can modify config files

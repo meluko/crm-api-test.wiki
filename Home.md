@@ -7,7 +7,7 @@
   * [Running mysql](#running-mysql)
   * [Creating a Github OAuth app](#creating-a-github-oauth-app)
   * [Run migrations and seeds](#run-migrations-and-seeds)
-- [Initial admin user](#initial-admin-user)
+  * [Launch server](#launch-server)
 - [Testing](#testing)
 - [API endpoints](#api-endpoints)
   * [Customer](#customer)
@@ -43,7 +43,7 @@ to help you set up mysql in your local machine. To do so execute the next script
 ### Creating a Github OAuth app
 A ready to use Github OAuth app is needed. Follow <a href="https://docs.github.com/en/developers/apps/creating-an-oauth-app">this instructions</a> to create. Create an app client secret and use it along with client id to launch the api. (see below)
 
-#### Run migrations and seeds 
+### Run migrations and seeds 
 Once database is ready, a database schema is needed, as well as a first Admin user. 
 Use the next commands do both things
 Don't forget to provide your *github's account username* as an environment *GITHUB_USER* variable to do so. 
@@ -53,11 +53,17 @@ Don't forget to provide your *github's account username* as an environment *GITH
   GITHUB_USER=<your-user> npm run sequelize db:seed:all
 ``` 
 
-### Launch server
+## Launch server
 Finally, you can start your server using Github OAuth api's credentials as environment variables:
 
 ```shell script
   CLIENT_ID=<YOUR_CLIENT_ID> CLIENT_SECRET=<YOUR_CLIENT_SECRET> npm run start
+```
+
+## Testing
+Launch test (including eslint and cove coverage report) with the following command
+```shell script
+  npm run test
 ```
 
 Alternatively but less recommended, you can create a **config/default.json** file to store client id and secret.

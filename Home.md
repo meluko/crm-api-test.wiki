@@ -23,19 +23,19 @@ To start using the api in development environment use the following steps.
 This project contains some files to help you start developing.
 Feel free use in your own way.
 
-#### Generate self-signed certificates
+### Generate self-signed certificates
 First, you will need keys to serve your api using http. This script
  will create them if needed and place them in **keys** directory
 ```shell script
   dev/generate-keys.sh
 ```
 
-#### Build nodemon image
-In this step we build a docker image that runs nodemon. By default
-It starts index.js at project's root directory.
+### Running mysql
+Although you can use any mysql server, there is a docker compose file
+to help you set up mysql in your local machine. To do so execute the next script:
 
 ```shell script
-  dev/scripts/build-docker-image.sh
+  docker-compose -f dev/composed-mysql.yml up -d
 ```
 
 #### Run composed container

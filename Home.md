@@ -5,7 +5,7 @@
 - [Development bootstrapping](#development-bootstrapping) 
   * [Generate self-signed certificates](#generate-self-signed-certificates)
   * [Build nodemon image](#build-nodemon-image)
-  * [Run composed container](i#run-composed-container)
+  * [Run composed container](#run-composed-container)
   * [Run migrations and seeds](#run-migrations-and-seeds)
 - [Initial admin user](#initial-admin-user)
 - [Testing](#testing)

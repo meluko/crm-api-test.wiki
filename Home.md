@@ -47,11 +47,10 @@ It starts index.js at project's root directory.
 ```
 
 #### Run composed container
-After your docker image is built, you can launch your api.
-**Note** it will take a while the first time as it installs all needed 
-npm dependencies
+After your docker image is built, you can launch your api using docker-compose
+**Note** it will take a while the first time as it installs all needed npm dependencies
 ```shell script
-    dev/scripts/run.sh
+    docker-compose -f dev/docker/docker-compose.yml up
 ```
 
 #### Run migrations and seeds 

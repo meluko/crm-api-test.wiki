@@ -3,8 +3,10 @@
 ## The Agile Monkeys CRM API Test
 - [Brief description](#brief-description) 
 - [Development bootstrapping](#development-bootstrapping) 
-  * [Generate self-signed certificates](#Generate-self-signed-certificates)
-  * [Using node](#using-node)
+  * [Generate self-signed certificates](#generate-self-signed-certificates)
+  * [Build nodemon image](#build-nodemon-image)
+  * [Run composed container](i#run-composed-container)
+  * [Run migrations and seeds](#run-migrations-and-seeds)
 - [Initial admin user](#initial-admin-user)
 - [Testing](#testing)
 - [API endpoints](#api-endpoints)

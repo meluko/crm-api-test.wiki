@@ -60,6 +60,20 @@ Finally, you can start your server using Github OAuth api's credentials as envir
   CLIENT_ID=<YOUR_CLIENT_ID> CLIENT_SECRET=<YOUR_CLIENT_SECRET> npm run start
 ```
 
+Alternatively but less recommended, you can create a **config/default.json** file to store client id and secret.
+
+```
+# config/default.json
+{
+  "github": {
+    "clientId": "YOUR_CLIENT_ID",
+    "clientSecret": "YOUR_CLIENT_SECRET"
+  }
+}
+```
+
+You can overwrite all default values in this new config file, for example, database connection parameters.
+
 ### Api endpoints
 
 (See a well formatted and detailed api endpoints at doc/api-specs.yaml)

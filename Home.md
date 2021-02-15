@@ -5,6 +5,8 @@
 - [Setup development environment](#setup-development-environment) 
   * [Generate self-signed certificates](#generate-self-signed-certificates)
   * [Running mysql](#running-mysql)
+  * [Creating a Github OAuth app](#creating-a-github-oauth-app)
+  * [Run migrations and seeds](#run-migrations-and-seeds)
 - [Initial admin user](#initial-admin-user)
 - [Testing](#testing)
 - [API endpoints](#api-endpoints)
@@ -38,21 +40,17 @@ to help you set up mysql in your local machine. To do so execute the next script
   docker-compose -f dev/composed-mysql.yml up -d
 ```
 
-#### Run composed container
-After your docker image is built, you can launch your api using docker-compose
-**Note** it will take a while the first time as it installs all needed npm dependencies
-```shell script
-    docker-compose -f dev/docker/docker-compose.yml up
-```
+### Creating a Github OAuth app
+A ready to use Github OAuth app is needed. Follow <a href="https://docs.github.com/en/developers/apps/creating-an-oauth-app">this instructions</a> to create. Create an app client secret and use it along with client id to launch the api. (see below)
 
 #### Run migrations and seeds 
-Once server and database are ready, a database schema is needed, as well
-as a first Admin user. 
-The next script creates all database schema and seeds your first user.
-Provide your github's account username as an environment variable to do so. 
+Once database is ready, a database schema is needed, as well as a first Admin user. 
+Use the next commands do both things
+Don't forget to provide your *github's account username* as an environment *GITHUB_USER* variable to do so. 
 
 ```shell script
-  GITHUB_USER=<your-user> dev/scripts/setup-database.sh
+  npm run sequelize db:migrate
+  GITHUB_USER=<your-user> npm run sequelize db:seed:all
 ``` 
 
 ### Api endpoints

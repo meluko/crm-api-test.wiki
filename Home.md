@@ -23,7 +23,7 @@ Implementation of a customer management API.
 
 ## Setup development environment
 To start using the api in development environment use the following steps.
-This project contains some files to help you start developing.
+This project contains some files to help you start the development.
 Feel free use in your own way.
 
 ### Generate self-signed certificates
@@ -50,7 +50,12 @@ Use the next commands do both things
 Don't forget to provide your *github's account username* as an environment *GITHUB_USER* variable to do so. 
 
 ```shell script
+  # Database migration
   npm run sequelize db:migrate
+``` 
+
+```shell script
+  # Database seed
   GITHUB_USER=<your-user> npm run sequelize db:seed:all
 ``` 
 
@@ -60,7 +65,6 @@ Finally, you can start your server using Github OAuth api's credentials as envir
 ```shell script
   CLIENT_ID=<YOUR_CLIENT_ID> CLIENT_SECRET=<YOUR_CLIENT_SECRET> npm run start
 ```
-
 
 Alternatively but less recommended, you can create a **config/default.json** file to store client id and secret.
 
@@ -74,11 +78,11 @@ Alternatively but less recommended, you can create a **config/default.json** fil
 }
 ```
 
-You can overwrite all default values in this new config file, for example, database connection parameters.
+**Note**: You can overwrite all default values in this new config file, for example, database connection parameters.
 
 
 ## Testing
-Launch test (including eslint and cove coverage report) with the following command
+Launch test (including eslint and code coverage report) with the following command:
 **Warning**: Some tests use underlying database, so seeded admin user will be deleted.
 ```shell script
   npm run test

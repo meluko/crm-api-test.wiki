@@ -9,6 +9,7 @@
   * [Run migrations and seeds](#run-migrations-and-seeds)
   * [Launch server](#launch-server)
 - [Testing](#testing)
+- [Authentication](#authentication)
 - [API endpoints](#api-endpoints)
   * [Customer](#customer)
   * [User](#user)
@@ -60,11 +61,6 @@ Finally, you can start your server using Github OAuth api's credentials as envir
   CLIENT_ID=<YOUR_CLIENT_ID> CLIENT_SECRET=<YOUR_CLIENT_SECRET> npm run start
 ```
 
-## Testing
-Launch test (including eslint and cove coverage report) with the following command
-```shell script
-  npm run test
-```
 
 Alternatively but less recommended, you can create a **config/default.json** file to store client id and secret.
 
@@ -79,6 +75,29 @@ Alternatively but less recommended, you can create a **config/default.json** fil
 ```
 
 You can overwrite all default values in this new config file, for example, database connection parameters.
+
+
+## Testing
+Launch test (including eslint and cove coverage report) with the following command
+**Warning**: Some tests use underlying database, so seeded admin user will be deleted.
+```shell script
+  npm run test
+```
+
+## Authentication
+To start using the api endpoints from an http client of your choice (web application, curl, postman...) you must be
+authenticated.
+With the server running, open your browser and go to **https://localhost:8088/auth/login** an you will be redirected to 
+Github's login process. Follow the steps and you will be redirected back to local server where a token will be shown.
+Use the provided token as an http header:
+
+```
+  Authorization: Bearer 4b97c76ea72893b605c827f6b4ffa66019b8b4f2  
+```
+
+After each login process a token is stored in the database and, if it is the firs time this user logs in, a user will
+be stored in the database with default data, using Github's available information.
+User data update must be performed by an admin user.
 
 ### Api endpoints
 

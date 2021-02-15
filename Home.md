@@ -2,11 +2,9 @@
 # crm-api-test  
 ## The Agile Monkeys CRM API Test
 - [Brief description](#brief-description) 
-- [Development bootstrapping](#development-bootstrapping) 
+- [Setup development environment](#setup-development-environment) 
   * [Generate self-signed certificates](#generate-self-signed-certificates)
-  * [Build nodemon image](#build-nodemon-image)
-  * [Run composed container](#run-composed-container)
-  * [Run migrations and seeds](#run-migrations-and-seeds)
+  * [Running mysql](#running-mysql)
 - [Initial admin user](#initial-admin-user)
 - [Testing](#testing)
 - [API endpoints](#api-endpoints)
@@ -20,22 +18,16 @@ Implementation of a customer management API.
 
 (This document will be incrementally grow along with the project itself.)
 
-## Development bootstrapping
-This project contains some files to help you start developing. Feel
-free to contribute!
-
-You can launch the whole solution (api + db) using docker-compose. 
-Internally, nodemon module will look for changes in your code and 
-reload the server as needed. However, you can modify config files
-to use another database and launch the api using node installed in
-your host machine. 
-Follow next steps to setup the server using docker compose
+## Setup development environment
+To start using the api in development environment use the following steps.
+This project contains some files to help you start developing.
+Feel free use in your own way.
 
 #### Generate self-signed certificates
 First, you will need keys to serve your api using http. This script
- will create them if needed and place it in **keys** directory
+ will create them if needed and place them in **keys** directory
 ```shell script
-  dev/scripts/generate-keys.sh
+  dev/generate-keys.sh
 ```
 
 #### Build nodemon image

@@ -53,6 +53,13 @@ Don't forget to provide your *github's account username* as an environment *GITH
   GITHUB_USER=<your-user> npm run sequelize db:seed:all
 ``` 
 
+### Launch server
+Finally, you can start your server using Github OAuth api's credentials as environment variables:
+
+```shell script
+  CLIENT_ID=<YOUR_CLIENT_ID> CLIENT_SECRET=<YOUR_CLIENT_SECRET> npm run start
+```
+
 ### Api endpoints
 
 (See a well formatted and detailed api endpoints at doc/api-specs.yaml)
